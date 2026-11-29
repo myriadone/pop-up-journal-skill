@@ -7,6 +7,16 @@
 
 ## 先看效果
 
+下面是 **Paper Memories** 录屏中的作品截图，展示旅行、聚会和日常生活如何变成立体纸景。截图为定制作品展示；仓库内可直接打开的示例为下方的毕业样书《散场以后》。
+
+| 城市记忆 · 火车纸景 | 跨年回忆 · 夜空烟花 |
+| :---: | :---: |
+| ![火车、红砖厂房与人物组成的立体纸景](docs/screenshots/train-pop-up.jpg) | ![跨年人物立牌与夜空中绽放的烟花](docs/screenshots/fireworks.jpg) |
+| **美食日记 · 店铺与人物拼贴** | **九寨沟 · 月光与萤火虫** |
+| ![餐厅招牌、美食与人物表情组成的手帐页面](docs/screenshots/food-collage.jpg) | ![月光下的森林、溪流、动物纸景与萤火虫](docs/screenshots/forest-fireflies.jpg) |
+| **回家以后 · 立体客厅** | **生活片段 · 纸上卧室** |
+| ![带有沙发、茶几和照片墙的立体客厅](docs/screenshots/cozy-interior.jpg) | ![从书页上展开的书桌、窗户与床铺](docs/screenshots/bedroom.jpg) |
+
 克隆或下载仓库后，用桌面浏览器打开以下 HTML。GitHub 文件页只展示源码，互动请在本地打开。
 
 | 文件 | 可以体验什么 |
@@ -35,7 +45,7 @@ HTML 已内嵌资源，可在桌面浏览器离线打开；无需启动服务器
 - **场景互动：**按页配置雪、萤火虫、烟花和照片投影。现成效果由本页按钮触发，翻页或合书时停止；直接操作纸上物件或串联多段演出需要定制。见 [互动指引](references/scene-interactions.md)。
 - **编辑和阅读分开：**编辑器可导出可重新构建的 JSON。阅读版从封面开始，不显示编辑控件。
 
-内置示例只使用虚构校园插画和机关示意图，不含个人照片、私人手帐成品或录屏。Three.js 许可见[随附文件](assets/offline-book/THREE-LICENSE.txt)。
+`demo/` 内置毕业样书只使用虚构校园插画和机关示意图；上方作品截图单独保存在 `docs/screenshots/` 中。Three.js 许可见[随附文件](assets/offline-book/THREE-LICENSE.txt)。
 
 ## 拼贴素材
 
