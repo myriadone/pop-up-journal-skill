@@ -1,0 +1,17 @@
+{
+  "template": "T01-vfold",
+  "bookTitle": "纸间",
+  "pageTitle": "冬日来信",
+  "pageSubtitle": "建筑主体剪纸 · 试作",
+  "imageAlt": "带撕纸毛边的建筑主体剪纸",
+  "imageCaption": "建筑主体剪纸；测试素材",
+  "englishLines": ["A winter", "to remember."],
+  "pageLines": ["那天的雪下得很轻，", "我们在街角停了很久。", "", "这里换成你的真实文字。"],
+  "paperNote": "a little piece of time",
+  "rightHeading": "Keep this little moment.",
+  "rightCaption": "一张照片，一段时光。",
+  "ticketHeading": "WINTER COLLECTION",
+  "ticketTitle": "KEEP / 01",
+  "ticketDetail": "SAMPLE · NOT A REAL TICKET",
+  "ticketNote": "留住一个小小的瞬间"
+}

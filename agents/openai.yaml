@@ -1,0 +1,14 @@
+interface:
+  display_name: 立体手帐
+  short_description: 用照片和文字制作、翻阅并离线分享三维立体手帐
+  default_prompt: Use $make-pop-up-journal to turn my page photos and story notes
+    into an interactive pop-up journal.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+{
+  "title":"未命名手账","subtitle":"","background":"sky","coverColor":"#263651","coverCaption":"MY PAPER JOURNAL",
+  "spreads":[
+    {"id":"spread-1","title":"第一跨页","kicker":"","left":[],"right":[],"mechanism":{"type":"standee"}},
+    {"id":"spread-2","title":"第二跨页","kicker":"","left":[],"right":[],"mechanism":{"type":"pull-tab","label":"拉出纸条","closeLabel":"收回纸条","message":[]}}
+  ]
+}

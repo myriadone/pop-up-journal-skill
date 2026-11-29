@@ -1,0 +1,391 @@
+{
+  "version": 2,
+  "purpose": "11种统一可选机关与结构变体：8种经典类型加3种已有结构；不是11种独立发明，也不代表11种成品渲染模板均已通过验证",
+  "reference_images": [
+    {
+      "label": "cover",
+      "original_filename": "1794128917515.png",
+      "asset": "assets/classic-mechanism-references/cover.png"
+    },
+    {
+      "label": "basics",
+      "original_filename": "1794128922740.png",
+      "asset": "assets/classic-mechanism-references/basics.png"
+    },
+    {
+      "label": "M01-parallel-fold",
+      "original_filename": "1794128928456.png",
+      "asset": "assets/classic-mechanism-references/M01-parallel-fold.png"
+    },
+    {
+      "label": "M02-v-fold",
+      "original_filename": "1794128933556.png",
+      "asset": "assets/classic-mechanism-references/M02-v-fold.png"
+    },
+    {
+      "label": "M03-nested-v-fold",
+      "original_filename": "1794128938106.png",
+      "asset": "assets/classic-mechanism-references/M03-nested-v-fold.png"
+    },
+    {
+      "label": "M04-book-in-book",
+      "original_filename": "1794128943222.png",
+      "asset": "assets/classic-mechanism-references/M04-book-in-book.png"
+    },
+    {
+      "label": "M05-pull-tab-linkage",
+      "original_filename": "1794128948112.png",
+      "asset": "assets/classic-mechanism-references/M05-pull-tab-linkage.png"
+    },
+    {
+      "label": "M06-revolving-picture",
+      "original_filename": "1794128952588.png",
+      "asset": "assets/classic-mechanism-references/M06-revolving-picture.png"
+    },
+    {
+      "label": "M07-spiral",
+      "original_filename": "1794128956795.png",
+      "asset": "assets/classic-mechanism-references/M07-spiral.png"
+    },
+    {
+      "label": "M08-tunnel-book",
+      "original_filename": "1794128960636.png",
+      "asset": "assets/classic-mechanism-references/M08-tunnel-book.png"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "M01",
+      "name": "平行折",
+      "key": "parallel-fold",
+      "aliases": [
+        "平行折",
+        "台阶折",
+        "折纸建筑",
+        "90度平行折"
+      ],
+      "drivers": [
+        "page_opening"
+      ],
+      "reference_display_angle_degrees": 90,
+      "suitable_for": "楼群、台阶、规则立面",
+      "constraints": [
+        "折线平行于承载页中缝",
+        "记录每条切线、山折、谷折和桥接纸条",
+        "本参考为90°展示，不能原样推到180°"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "design_only",
+      "evidence": [],
+      "reference_image": "assets/classic-mechanism-references/M01-parallel-fold.png",
+      "details": "references/classic-mechanisms.md#m01",
+      "next_step": "先做最小白模，建立真实约束并验证，再接入照片；不得静默换成其他机关"
+    },
+    {
+      "id": "M02",
+      "name": "V形折／多层全景",
+      "key": "v-fold",
+      "aliases": [
+        "V形折",
+        "V折",
+        "多层全景",
+        "V-fold"
+      ],
+      "drivers": [
+        "page_opening"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "地标、海浪、树林、舞台景片",
+      "constraints": [
+        "两侧粘边与共同脊线保持连接",
+        "独立前后景不是父子叠层",
+        "人脸和身体不可沿中缝切开"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "partial_runtime",
+      "evidence": [
+        "assets/v-fold-kinematics.js",
+        "scripts/check_fold_invariants.mjs"
+      ],
+      "reference_image": "assets/classic-mechanism-references/M02-v-fold.png",
+      "details": "references/classic-mechanisms.md#m02",
+      "next_step": "沿用已有对应求解器并按新参数复验"
+    },
+    {
+      "id": "M03",
+      "name": "叠层V折",
+      "key": "nested-v-fold",
+      "aliases": [
+        "叠层V折",
+        "叠层V形折",
+        "V折上再V折",
+        "V-fold on V-fold"
+      ],
+      "drivers": [
+        "parent_mechanism"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "城堡、塔楼、立体平台",
+      "constraints": [
+        "子机关粘在父机关真实运动面上",
+        "由父局部折角驱动，不能独立使用大书页角",
+        "逐层检查可收纳范围及扫掠碰撞"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "design_only",
+      "evidence": [],
+      "reference_image": "assets/classic-mechanism-references/M03-nested-v-fold.png",
+      "details": "references/classic-mechanisms.md#m03",
+      "next_step": "先做最小白模，建立真实约束并验证，再接入照片；不得静默换成其他机关"
+    },
+    {
+      "id": "M04",
+      "name": "书中书",
+      "key": "book-in-book",
+      "aliases": [
+        "书中书",
+        "迷你书",
+        "小册子"
+      ],
+      "drivers": [
+        "page_opening",
+        "local_hinge"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "主场景加日记、细节照片、纪念小故事",
+      "constraints": [
+        "小册子自带局部中缝与独立开合状态",
+        "册内立体件由册内两页驱动",
+        "避开主机关扫掠区并在大页合拢前平顺收纳小册"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "design_only",
+      "evidence": [],
+      "reference_image": "assets/classic-mechanism-references/M04-book-in-book.png",
+      "details": "references/classic-mechanisms.md#m04",
+      "next_step": "先做最小白模，建立真实约束并验证，再接入照片；不得静默换成其他机关"
+    },
+    {
+      "id": "M05",
+      "name": "拉条连杆",
+      "key": "pull-tab-linkage",
+      "aliases": [
+        "拉条连杆",
+        "拉条",
+        "一拉多动",
+        "pull-tab"
+      ],
+      "drivers": [
+        "pull_tab"
+      ],
+      "reference_display_angle_degrees": null,
+      "suitable_for": "人物挥手、抬头、车辆、同源联动",
+      "constraints": [
+        "固定轴、活动销、轨槽及等长连杆共同约束",
+        "夹层机构属于当前页，不挪用下一跨页的背面",
+        "设置行程止挡并保留真实照片身份"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "partial_runtime",
+      "evidence": ["assets/offline-book/template.html", "references/offline-book.md"],
+      "reference_image": "assets/classic-mechanism-references/M05-pull-tab-linkage.png",
+      "details": "references/classic-mechanisms.md#m05",
+      "next_step": "简单纸条与单组连杆可用离线底座的按钮；直接拖动、多级联动或新行程先做白模验证"
+    },
+    {
+      "id": "M06",
+      "name": "旋转画",
+      "key": "revolving-picture",
+      "aliases": [
+        "旋转画",
+        "拨片换画",
+        "扇叶换画",
+        "revolving picture"
+      ],
+      "drivers": [
+        "dial"
+      ],
+      "reference_display_angle_degrees": null,
+      "suitable_for": "同一地点昼夜、前后对比、双状态故事",
+      "constraints": [
+        "固定与活动扇叶共轴、交错穿插",
+        "用真实叶片遮挡替换，不用透明度淡变冒充",
+        "两图对齐并核对拨片止挡"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "design_only",
+      "evidence": [],
+      "reference_image": "assets/classic-mechanism-references/M06-revolving-picture.png",
+      "details": "references/classic-mechanisms.md#m06",
+      "next_step": "先做最小白模，建立真实约束并验证，再接入照片；不得静默换成其他机关"
+    },
+    {
+      "id": "M07",
+      "name": "螺旋",
+      "key": "spiral",
+      "aliases": [
+        "螺旋",
+        "螺旋纸雕",
+        "spiral",
+        "coil"
+      ],
+      "drivers": [
+        "page_opening"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "抽象纸雕、花朵、庆祝丝带",
+      "constraints": [
+        "纸带外端与内端分别绑定真实固定点",
+        "支承立起带动纸带，不是悬浮旋转",
+        "允许弯曲但限制面内拉伸，检查撕裂和自交"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "design_only",
+      "evidence": [],
+      "reference_image": "assets/classic-mechanism-references/M07-spiral.png",
+      "details": "references/classic-mechanisms.md#m07",
+      "next_step": "先做最小白模，建立真实约束并验证，再接入照片；不得静默换成其他机关"
+    },
+    {
+      "id": "M08",
+      "name": "隧道书",
+      "key": "tunnel-book",
+      "aliases": [
+        "隧道书",
+        "透视剧场",
+        "风琴折隧道",
+        "tunnel book"
+      ],
+      "drivers": [
+        "accordion_extension"
+      ],
+      "reference_display_angle_degrees": null,
+      "suitable_for": "森林、街巷、舞台、海底景深",
+      "constraints": [
+        "左右风琴侧条与镂空景片有真实连接",
+        "先拉伸展开再从前窗观看，不能只沿Z排矩形片",
+        "嵌入大书时必须单独设计收纳和驱动"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "design_only",
+      "evidence": [],
+      "reference_image": "assets/classic-mechanism-references/M08-tunnel-book.png",
+      "details": "references/classic-mechanisms.md#m08",
+      "next_step": "先做最小白模，建立真实约束并验证，再接入照片；不得静默换成其他机关"
+    },
+    {
+      "id": "M09",
+      "name": "整片人物 V 翼立牌",
+      "key": "intact-photo-v-wing",
+      "aliases": [
+        "整片人物 V 翼立牌",
+        "整片照片V翼立牌",
+        "整片人物立牌",
+        "人物V翼",
+        "整片V翼"
+      ],
+      "drivers": [
+        "page_opening"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "人物、冲浪板、需保留完整轮廓的照片主体",
+      "constraints": [
+        "整片主体不可沿人脸或身体中线拆分",
+        "整片卡与小型V翼共享真实脊线和承载页角",
+        "支撑位于背侧或底部，不以显隐或缩放代替折叠"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "partial_runtime",
+      "evidence": [
+        "assets/single-card-kinematics.js",
+        "scripts/check_single_card.mjs",
+        "references/single-card-validation.md"
+      ],
+      "reference_image": null,
+      "details": "references/classic-mechanisms.md#m09",
+      "next_step": "复用对应已有求解器，按新素材尺寸复验；几何、浏览器视觉与实体纸样分开记录",
+      "validation_scope": "已有受限理想零厚度几何原型；不推定任意尺寸、纸厚或整书集成均通过"
+    },
+    {
+      "id": "M10",
+      "name": "闭顶盒折",
+      "key": "closed-box-fold",
+      "aliases": [
+        "闭顶盒折",
+        "闭顶盒",
+        "闭顶长方体",
+        "带屋顶盒折"
+      ],
+      "drivers": [
+        "page_opening"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "规则长方体建筑、具有可中折屋顶的纸盒",
+      "constraints": [
+        "侧墙、两半屋顶、前后中折墙和骨架构成闭链",
+        "前后中折墙不可额外粘死到中央骨架或屋顶",
+        "只使用已验证的对称尺寸与可中折屋顶，不套用整块刚性屋顶"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "partial_runtime",
+      "evidence": [
+        "assets/closed-box-kinematics.js",
+        "scripts/check_closed_box.mjs",
+        "references/closed-box-validation.md"
+      ],
+      "reference_image": null,
+      "details": "references/classic-mechanisms.md#m10",
+      "next_step": "复用对应已有求解器，按新素材尺寸复验；几何、浏览器视觉与实体纸样分开记录",
+      "validation_scope": "已有受限理想零厚度几何原型；不推定任意尺寸、纸厚或整书集成均通过"
+    },
+    {
+      "id": "M11",
+      "name": "受限堆叠建筑",
+      "key": "constrained-stacked-box",
+      "aliases": [
+        "受限堆叠建筑",
+        "受限堆叠",
+        "上下堆叠建筑",
+        "两层盒折建筑"
+      ],
+      "drivers": [
+        "parent_mechanism"
+      ],
+      "reference_display_angle_degrees": 180,
+      "suitable_for": "下宽上窄的规则双层建筑体块",
+      "constraints": [
+        "上层底边真实连接下层的两个活动屋顶半片",
+        "上层半宽小于下层半宽",
+        "abs(上层书脊偏移)+上层进深/2+上层半宽 < 下层进深/2",
+        "超出扫掠包络、共墙、自由错位或任意多层均须重验"
+      ],
+      "selection_status": "selectable_for_design",
+      "runtime_status": "partial_runtime",
+      "evidence": [
+        "assets/closed-box-kinematics.js",
+        "scripts/check_closed_box.mjs",
+        "scripts/check_travel_box.mjs",
+        "references/closed-box-validation.md"
+      ],
+      "reference_image": null,
+      "details": "references/classic-mechanisms.md#m11",
+      "next_step": "复用对应已有求解器，按新素材尺寸复验；几何、浏览器视觉与实体纸样分开记录",
+      "validation_scope": "已有受限理想零厚度几何原型；不推定任意尺寸、纸厚或整书集成均通过"
+    }
+  ],
+  "existing_additional_choices": [
+    {
+      "name": "整片照片V翼立牌",
+      "catalog_id": "M09",
+      "counted_separately": false
+    },
+    {
+      "name": "闭顶盒折与受限堆叠",
+      "catalog_ids": [
+        "M10",
+        "M11"
+      ],
+      "counted_separately": false
+    }
+  ]
+}

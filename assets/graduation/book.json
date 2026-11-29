@@ -1,0 +1,46 @@
+{
+  "title": "散场以后",
+  "subtitle": "毕业册 · 虚构示例",
+  "coverColor": "#6e7566",
+  "background": "sky",
+  "showTitles": false,
+  "spreads": [
+    {
+      "id": "ticket",
+      "title": "没来得及说",
+      "leftImage": "school.png",
+      "mechanism": {
+        "type": "pull-tab",
+        "label": "拉出车票",
+        "message": [
+          "下次见面，再拍一张。"
+        ]
+      }
+    },
+    {
+      "id": "clock",
+      "title": "最后一次晚自习",
+      "mechanism": {
+        "type": "standee",
+        "image": "school.png"
+      },
+      "effect": {
+        "type": "fireworks",
+        "label": "放烟花"
+      }
+    },
+    {
+      "id": "room",
+      "title": "关灯以前",
+      "effect": {
+        "type": "projection",
+        "label": "打开投影",
+        "photos": [
+          "school.png",
+          "window.png"
+        ],
+        "interval": 0.9
+      }
+    }
+  ]
+}

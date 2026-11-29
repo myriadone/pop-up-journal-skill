@@ -1,0 +1,25 @@
+{
+  "spread": 1,
+  "carrierFaces": {
+    "left": {
+      "leaf": "leaf-bali-travel",
+      "backside": true
+    },
+    "right": {
+      "leaf": "leaf-travel-graduation",
+      "backside": false
+    }
+  },
+  "base": {
+    "halfWidth": 1,
+    "height": 0.55,
+    "depth": 1.5,
+    "rootZ": -0.65
+  },
+  "upper": {
+    "halfWidth": 0.33,
+    "height": 1.12,
+    "depth": 0.44,
+    "rootZ": 0
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>立体手账 · 编辑预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#2d343c;font:15px system-ui}main{display:grid;grid-template-columns:305px minmax(0,1fr);height:100vh}aside{overflow:auto;padding:20px;background:#fcf9f1;border-right:1px solid #d0c6b9}h1{font-size:21px;margin:0 0 8px}p{line-height:1.4}label,fieldset{display:block;margin:12px 0}input,select,textarea{font:inherit;width:100%;margin-top:4px}textarea{resize:vertical}small{display:block;color:#56534b}button{font:inherit;padding:6px 10px;margin:3px 3px 3px 0;cursor:pointer}fieldset{border:1px solid #b8af9c;padding:4px 10px}iframe{width:100%;height:100%;border:0}#status{min-height:2em}
+</style>
+<main><aside><h1>编辑预览</h1><small>改完点击「应用到预览」。导出的成品不会显示编辑面板。</small>
+<label>跨页<select id="page"></select></label>
+<form id="fields">
+<label>标题<input id="title" required></label>
+<label>左页文字<textarea id="left" rows="3"></textarea></label>
+<label>右页文字<textarea id="right" rows="3"></textarea></label>
+<small>每侧最多 4 行，每行最多 25 字。</small>
+<label>替换图片的位置<select id="slot"><option value="left">左页照片</option><option value="right">右页照片</option><option value="standee">立体立牌</option></select></label>
+<label>选择图片<input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<fieldset id="offset"><legend>平贴照片微调</legend>
+<label>左右<input id="x" type="range" min="-60" max="60" value="0"></label>
+<label>上下<input id="y" type="range" min="-60" max="60" value="0"></label></fieldset>
+<button id="apply">应用到预览</button><button type="button" id="undo" disabled>撤回上一步</button>
+</form>
+<button id="reader">下载离线成品</button><button id="config">下载可编辑配置</button>
+<p id="status" role="status"></p></aside><iframe id="preview" title="当前跨页交互预览" sandbox="allow-scripts"></iframe></main>
+<script id="editor-data" type="application/json">/*__EDITOR_DATA__*/</script>
+<script>
+const $=id=>document.getElementById(id),{data,template}=JSON.parse($('editor-data').textContent);
+let previous=null,busy=false;
+const select=$('page'),form=$('fields'),slot=$('slot'),say=text=>$('status').textContent=text;
+const current=()=>data.spreads[Number(select.value)];
+function render(book){
+ return template.replace('/*__DATA__*/',()=>JSON.stringify(book).replace(/</g,'\\u003c'));
+}
+function preview(){ $('preview').srcdoc=render({...data,previewSpread:current().id}); }
+function offsets(){
+ const side=slot.value;const [x,y]=current()[side+'ImageOffset']||[0,0];
+ $('x').value=x;$('y').value=y;$('offset').disabled=side==='standee';
+}
+function load(){
+ const s=current();$('title').value=s.title;
+ for(const side of ['left','right'])$(side).value=(s[side]||[]).join('\n');
+ select.options[Number(select.value)].textContent=s.title;
+ slot.querySelector('[value=right]').disabled=s.mechanism?.type==='pull-tab';
+ slot.querySelector('[value=standee]').disabled=s.mechanism?.type!=='standee';
+ slot.value='left';$('photo').value='';offsets();preview();
+}
+function fileData(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onerror=()=>reject(Error('无法读取图片'));
+  reader.onload=()=>{const im=new Image();im.onload=()=>resolve(reader.result);im.onerror=()=>reject(Error('图片无法打开'));im.src=reader.result};
+  reader.readAsDataURL(file);
+ });
+}
+data.spreads.forEach((s,i)=>select.add(new Option(s.title,i)));
+function lock(v){busy=v;for(const id of ['apply','page','reader','config'])$(id).disabled=v;$('undo').disabled=v||!previous}
+select.onchange=()=>{load();say('已切换跨页，未应用的修改不会带过去。')};
+slot.onchange=()=>{$('photo').value='';offsets()};
+form.onsubmit=async e=>{
+ e.preventDefault();if(busy)return;const index=Number(select.value),s=current(),next=structuredClone(s);
+ try{
+  lock(true);
+  next.title=$('title').value.trim();if(!next.title)throw Error('请填写标题');
+  for(const side of ['left','right']){
+   next[side]=$(side).value.trim().split(/\r?\n/).filter(Boolean);
+   if(next[side].length>4||next[side].some(l=>Array.from(l).length>25))throw Error('每侧最多 4 行，每行最多 25 字。');
+  }
+  const side=slot.value,file=$('photo').files[0];
+  if(side!=='standee')next[side+'ImageOffset']=[Number($('x').value),Number($('y').value)];
+  if(file){
+   if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('请选择 PNG、JPEG 或 WebP 图片。');
+   const src=await fileData(file);
+   if(side==='standee')next.mechanism.image=src;
+   else next[side+'Image']=src;
+  }
+  previous={index,spread:s};data.spreads[index]=next;select.options[index].textContent=next.title;$('photo').value='';preview();
+  say('已应用。可直接在右侧重播本页互动。');
+ }catch(err){say(err.message)}finally{lock(false)}
+};
+$('undo').onclick=()=>{if(!previous||busy)return;const {index,spread}=previous;data.spreads[index]=spread;select.value=index;previous=null;lock(false);load();say('已撤回上一步。')};
+function download(text,type,name){
+ const url=URL.createObjectURL(new Blob([text],{type}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('reader').onclick=()=>download(render(data),'text/html;charset=utf-8','立体手账-离线成品.html');
+$('config').onclick=()=>download(JSON.stringify(data,null,2),'application/json;charset=utf-8','立体手账-可编辑配置.json');
+load();
+</script></html>
